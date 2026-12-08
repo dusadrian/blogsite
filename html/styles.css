@@ -29,13 +29,34 @@
 }
 
 .btn.subscribe-button {
-    --bs-btn-bg: #ba4730;
-    --bs-btn-border-color: #ba4730;
+    --subscribe-color: #ba4730;
+    --bs-btn-bg: var(--subscribe-color);
+    --bs-btn-border-color: var(--subscribe-color);
     --bs-btn-hover-bg: #a63f2b;
     --bs-btn-hover-border-color: #a63f2b;
     --bs-btn-active-bg: #943826;
     --bs-btn-active-border-color: #943826;
     --bs-btn-focus-shadow-rgb: 186, 71, 48;
+}
+
+a.btn.subscribe-button {
+    --bs-btn-color: var(--subscribe-color);
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-color: var(--subscribe-color);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-hover-border-color: var(--subscribe-color);
+    --bs-btn-active-color: var(--subscribe-color);
+    --bs-btn-active-bg: transparent;
+    --bs-btn-active-border-color: var(--subscribe-color);
+}
+
+@media (hover: hover) {
+    a.btn.subscribe-button:hover {
+        --bs-btn-hover-color: #fff;
+        --bs-btn-hover-bg: var(--subscribe-color);
+        --bs-btn-active-color: #fff;
+        --bs-btn-active-bg: var(--subscribe-color);
+    }
 }
 
 /* .about-links {
