@@ -247,6 +247,32 @@ window.Quarto = {
 </style>
 </div>
 <p><a href="../blog/subscribe.html" class="btn btn-primary subscribe-button">Subscribe by email</a></p>
+<dialog id="subscription-received" class="rounded border bg-body text-body shadow p-4" style="max-width: min(28rem, calc(100% - 2rem));" aria-labelledby="subscription-received-title" aria-describedby="subscription-received-message">
+  <div class="d-flex align-items-start justify-content-between gap-3">
+    <h2 id="subscription-received-title" class="h5 mt-0 anchored">Check your inbox</h2>
+    <form method="dialog">
+      <button type="submit" class="btn-close" aria-label="Close" autofocus=""></button>
+    </form>
+  </div>
+  <p id="subscription-received-message" class="mb-0">A link has been sent to confirm your subscription.</p>
+</dialog>
+<script>
+  (() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("subscription") !== "requested") return;
+
+    const dialog = document.getElementById("subscription-received");
+    url.searchParams.delete("subscription");
+    history.replaceState(history.state, "", url);
+    dialog.showModal();
+
+    const timeout = window.setTimeout(() => dialog.close(), 12000);
+    dialog.addEventListener("close", () => {
+      window.clearTimeout(timeout);
+      document.querySelector("a.subscribe-button").focus();
+    }, { once: true });
+  })();
+</script>
 
 
 
