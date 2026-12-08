@@ -28,6 +28,16 @@
     color: #367296
 }
 
+.btn.subscribe-button {
+    --bs-btn-bg: #ba4730;
+    --bs-btn-border-color: #ba4730;
+    --bs-btn-hover-bg: #a63f2b;
+    --bs-btn-hover-border-color: #a63f2b;
+    --bs-btn-active-bg: #943826;
+    --bs-btn-active-border-color: #943826;
+    --bs-btn-focus-shadow-rgb: 186, 71, 48;
+}
+
 /* .about-links {
     position: relative;
     background:transparent url('../images/binary-banner.png') top left no-repeat;
