@@ -1,0 +1,220 @@
+/* This stylesheet is loaded only on the software page. */
+main {
+    --ink: #18384d;
+    --accent: #25658d;
+    --line: #d6e2e9;
+    --gutter: 1.15rem;
+    color: #384955;
+}
+
+main #title-block-header {
+    margin-bottom: .45rem;
+}
+
+main h1 {
+    color: var(--ink);
+    font-weight: 750;
+    margin-bottom: .45rem;
+}
+
+main .level2 {
+    margin-top: 2.3rem;
+}
+
+main h2 {
+    display: flex;
+    align-items: center;
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+main h2 .bi {
+    margin-right: .5em;
+    font-size: .9em;
+}
+
+main h2::after {
+    content: "";
+    flex: 1;
+    margin-left: .8em;
+    border-top: 1px solid #b9cfdc;
+}
+
+#main-packages, #desktop-tools {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 1150px) {
+    #main-packages {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    #main-packages, #desktop-tools {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+main .level3 {
+    display: flex;
+    flex-direction: column;
+    padding: var(--gutter);
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    box-shadow: 0 2px 5px #18384d09;
+    font-size: .95rem;
+}
+
+main h3 {
+    margin: 0 0 .55rem;
+    color: var(--ink);
+    font-size: 1.28rem;
+    font-weight: 750;
+}
+
+main a:not(.anchorjs-link) {
+    color: var(--accent);
+    font-weight: 650;
+}
+
+main .level3 ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem 1rem;
+    margin: auto 0 0;
+    padding: .8rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    font-size: .88rem;
+}
+
+main .level3 li + li {
+    margin: 0;
+}
+
+/* Keep each pair of download bars aligned. Only the open panel grows. */
+#desktop-tools .level3:has(details) {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+#desktop-tools .level3:has(details) h3 {
+    margin: 0;
+    padding: var(--gutter) var(--gutter) .55rem;
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: .65rem .65rem 0 0;
+}
+
+.tool-body {
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--gutter) var(--gutter);
+    border-inline: 1px solid var(--line);
+}
+
+.tool-body p:last-child {
+    margin: auto 0 0;
+}
+
+main details {
+    align-self: start;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 0 0 .65rem .65rem;
+    background: #eef5f9;
+    font-size: .9rem;
+}
+
+main summary {
+    display: flex;
+    align-items: center;
+    gap: .55em;
+    padding: .8rem var(--gutter);
+    color: var(--accent);
+    font-weight: 700;
+    border-radius: inherit;
+    cursor: pointer;
+    list-style: none;
+}
+
+main summary::-webkit-details-marker {
+    display: none;
+}
+
+main summary::after {
+    content: "";
+    width: .55em;
+    height: .55em;
+    margin-left: auto;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+main details[open] summary::after {
+    transform: rotate(225deg);
+}
+
+main summary:hover, main summary:focus-visible {
+    background: #deedf5;
+}
+
+main details dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .65rem 1rem;
+    margin: 0;
+    padding: .25rem var(--gutter) var(--gutter);
+}
+
+main details dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    margin: 0;
+}
+
+main details a, main p a {
+    text-decoration: underline;
+    text-underline-offset: .17em;
+}
+
+#software-ecosystem p {
+    margin-top: 1rem;
+}
+
+@media (max-width: 360px) {
+    main {
+        --gutter: .9rem;
+    }
+
+    main h2 {
+        font-size: 1.2rem;
+    }
+
+    main h2::after {
+        display: none;
+    }
+
+    main details dl {
+        grid-template-columns: 1fr;
+        gap: .4rem;
+    }
+
+    main details dd {
+        margin-bottom: .5rem;
+    }
+}
