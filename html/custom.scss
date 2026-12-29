@@ -49,7 +49,7 @@ $dark:      $black !default;
 
 // download fonts
 
-$web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Mukta:wght@200;300;400;500;600;700;800&family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Wix+Madefor+Display:wght@400..800&display=swap" !default;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Mukta:wght@200;300;400;500;600;700;800&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" !default;
 
 @if $web-font-path {
     @import url($web-font-path);
@@ -60,14 +60,14 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0
 // $font-size-sm: $font-size-base * .875 !default;
 
 // Fonts
-$font-family-sans-serif: "Wix Madefor Display" !default;
+$font-family-sans-serif: "Inter" !default;
 
-$headings-font-family: "Wix Madefor Display" !default;
+$headings-font-family: "Inter" !default;
 $headings-font-weight: 600 !default;
 
-$navbar-font-family: "Wix Madefor Display" !default;
-$toc-font-family: "Wix Madefor Display" !default;
-$footer-font-family: "Wix Madefor Display" !default;
+$navbar-font-family: "Inter" !default;
+$toc-font-family: "Inter" !default;
+$footer-font-family: "Inter" !default;
 
 
 
