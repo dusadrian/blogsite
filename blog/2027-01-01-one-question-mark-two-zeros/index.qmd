@@ -1,5 +1,6 @@
 ---
 title: "A question mark and two zeros"
+subtitle: "A tale of the conservative solution and the recoding of remainders"
 author:
   - name: Adrian Dușa
 date: 2027-01-01
