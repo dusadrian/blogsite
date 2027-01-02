@@ -1,0 +1,240 @@
+---
+title: "A question mark and two zeros"
+author:
+  - name: Adrian Dușa
+date: 2027-01-01
+description: "One outcome is missing. Two conservative solutions each return a zero. What do those zeros say about the missing outcome?"
+categories: [QCA, Boolean minimization]
+image: ballot.jpg
+image-alt: "A sealed yellow envelope bearing a question mark beside two ivory zeros."
+draft: false
+---
+
+Remainders and negative output configurations are well known to QCA researchers. Everyone knows when a question mark becomes a positive output configuration: when the remainders are included in the minimization process to obtain the so-called parsimonious solution. The less known, and still highly controversial situation is when a remainder becomes a zero. As it unfolds, this has a lot to do with the nature of the conservative solution, but more than that it invites a very deep thought process about the INUS causation, about the non-redundant trait of the causally relevant, Boolean difference-makers.
+
+There are two situations in which the question of allocating a zero to a remainder arises. The first is relatively uncontroversial. A remainder used as a simplifying assumption for the negation of the outcome is assigned a value of 1 for `~Y`, hence a value of zero for `Y`.
+
+The second situation arises when calculating the conservative solution. Since only the positive configurations are minimized, does it follow that all other configurations, including the remainders, are necessarily allocated a value of zero? A simple thought experiment raises a further question. What exactly does such a zero refer to?
+
+The truth table below allows for two minimizations, one for the presence of the outcome (`Y`) and the other for its negation (`~Y`). It has only four rows, of which three are observed, with a tiny little trouble in the third (unobserved) row.
+
+| `A` | `B` | `Y` | `~Y` |
+|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | **?** | **?** |
+| 1 | 1 | 1 | 0 |
+
+The third row has two question marks, although just **one** piece of information is missing. Knowing the value of either outcome automatically determines the value of its complement.
+
+For the presence of the outcome, there is very little to minimize. The only positive output configuration is the last one, where both `A` and `B` are present, hence `AB`.
+
+For the negation of the outcome, the first two configurations are positive. In the first, `B` is absent and in the second it is present. Since `~Y` occurs in both situations, `B` can be eliminated, leaving `~A`.
+
+The two conservative solutions, as printed by package QCA, are therefore
+
+```text
+A*B  <->  Y
+ ~A  <-> ~Y
+```
+
+At this point, it is perhaps more interesting to add the two expressions to the original truth table and see what happens in the third row.
+
+| A | B | `Y` | `~Y` | `AB` | `~A` |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 1 |
+| **1** | **0** | **?** | **?** | **0** | **0** |
+| 1 | 1 | 1 | 0 | 1 | 0 |
+
+Both expressions have a value of zero, for very good reasons. In the third row `B` is absent, therefore `AB` is zero. Since `A` is present, `~A` is also zero.
+
+**What exactly do these two zeros indicate about the outcome?**
+
+There are only two possible outcomes in the third row. In both situations, the values of the original expressions `AB` and `~A` remain unchanged.
+
+| `Y` | `~Y` | `AB` | `~A` | Which expression misses a positive outcome? |
+|:---:|:---:|:---:|:---:|:---|
+| 0 | **1** | 0 | **0** | `~A` misses this instance of `~Y`. |
+| **1** | 0 | **0** | 0 | `AB` misses this instance of `Y`. |
+
+On the three observed rows, both double arrows can be read in both directions. Extending the same interpretation to the third row creates a small interesting problem. According to `AB <-> Y`, the value of `Y` should be zero. According to `~A <-> ~Y`, the value of `~Y` should ALSO be zero, in which case the value of `Y` should be 1!
+
+## A small difference in the position of the tilde
+
+In how many configurations is the outcome known to be absent? There are two, the first and the second.
+
+In how many configurations is the outcome not known to be present? There are three, since this time the remainder is also included.
+
+If `K` stands for “it is known that”, a rather small change in the position of the tilde makes all the difference.
+
+```text
+K(~Y)  ≠  ~K(Y)
+```
+
+**Knowing the outcome does not happen is not the same thing as not knowing if the outcome happens.**
+
+`K(~Y)` identifies the positive configurations in the analysis of `~Y`. `~K(Y)` identifies everything left outside the conservative solution for `Y`. The difference between the two is precisely the logical remainder.
+
+## When does the remainder become a zero?
+
+As explained in [*QCA vs. CNA: fundamental clarifications*, section 1.3](https://doi.org/10.1007/s11135-025-02303-7), the observed positive configurations alone suffice to obtain the conservative solution. In this example the entire input needed to write down the expression for `Y` consists of a single configuration, `11`.
+
+Replacing the question mark in row `10` with a zero gives exactly the same solution, `AB`. Interestingly enough, the reverse exercise works just as well. Replacing the observed zero in row `01` with a question mark also gives `AB`. Neither change affects the list of positive configurations. **No explicit assignment of zero to a remainder is required.**
+
+Could the assignment be implicit? After all, the two minimizations could start from contradictory assumptions about the same remainder. Finding a contradiction in the results would hardly demonstrate that no such assumptions had been made.
+
+There is a familiar analogy in the *closed-world assumption* used in databases. If a flight is missing from a complete list of scheduled flights, the conclusion is that no such flight is scheduled. There is no need for a separate entry recording its absence.
+
+What if the database contains the flights recorded by a particular radar station? The absence of a flight from the database means that the station has no record of it. To conclude that the flight never took off requires the additional premise that the station recorded every departure.
+
+The same question arises in the truth table. Is `11` the only configuration **observed** with `Y`, or is it the only configuration in which `Y` **occurs**?
+
+The distinction already matters before either minimization begins.
+
+The example assumes that the observations are correct and that cases with identical values of `A` and `B` have the same outcome. A configuration is sufficient for `Y` if the outcome is present whenever that configuration occurs.
+
+Which configurations can be included in a statement of sufficiency that remains correct irrespective of the outcome in the third row?
+
+Including the third row in the analysis of `Y` would create a problem if the outcome turned out to be absent. Including it in the analysis of `~Y` would create exactly the same problem if the outcome turned out to be present.
+
+There is already a reason to exclude the remainder from both conservative solutions, without having decided which of the two outcomes occurs there.
+
+What follows from the two conservative solutions?
+
+According to the solution for `Y`, the outcome is present whenever both `A` and `B` are present. According to the solution for `~Y`, the outcome is absent whenever `A` is absent. In other words, `Y` can occur only if `A` is present.
+
+The two solutions thus identify a sufficient condition (`AB`) and a necessary condition (`A`) for `Y`.
+
+```text
+AB  ->  Y  ->  A
+```
+
+In the third row, `A = 1` and `B = 0`. Since `AB = 0` and `A = 1`, the implication chain becomes
+
+```text
+0  ->  Y  ->  1
+```
+
+Could `Y` be absent? Yes. Since `B` is absent, the combination `AB` does not occur in the third row. A zero for `Y` in this row would therefore leave the sufficiency of `AB` intact.
+
+Could `Y` be present? Yes. The necessary condition `A` is present in the third row.
+
+Both implications hold whichever value `Y` takes. The two conservative solutions therefore leave the outcome in the third row unresolved.
+
+## Testing against the worst case
+
+Eleven people have voted on a proposal requiring six votes to pass. Of the ten votes already counted, six are in favour and four against. Is it necessary to open the last envelope to find out whether the proposal has passed?
+
+Even if the last vote were against, the proposal would still pass by six votes to five. The result of the vote is already known, although the contents of the last envelope remain unknown.
+
+What if the first ten votes had been equally divided? A vote against would bring the count to five in favour and six against. Would that possibility alone justify announcing that the proposal had been rejected?
+
+This is the reasoning behind *testing against the worst case*. The starting point is a particular conclusion, in this example that the proposal has passed. Of the two possible contents of the last envelope, a vote against is the least favourable to that conclusion.
+
+With six votes already in favour, the conclusion holds even in the worst case. With only five votes in favour, the conclusion fails the test. In the latter situation, the result of the vote is still unknown.
+
+But **testing a claim against the worst case is not the same thing as assuming that the worst case is true.**
+
+In the truth table, the equivalent of the unopened envelope is the outcome in the third row.
+
+Is `A` alone sufficient for `Y`? The assessment of sufficiency concerns the two rows in which `A` is present. In the last row, `Y` is also present. In the third row, however, the outcome is unknown.
+
+The least favourable possibility is a zero in the third row. A case with `A` present and `Y` absent would invalidate the sufficiency of `A` alone.
+
+What happens to the sufficiency of `AB` under exactly the same circumstances? Since `B` is absent in the third row, a zero for `Y` in that row cannot be a counterexample to the sufficiency of `AB`.
+
+This explains why conservative minimization stops at `AB`. To establish the sufficiency of `AB`, the last envelope can stay unopened. The outcome in the third row can remain **unknown**. There is no need to assign it a value of zero. Whether `A` alone is sufficient, however, does depend on the contents of the envelope.
+
+The same reasoning explains why replacing all the question marks in the `Y` column with zeros reproduces the conservative solution. For any proposed sufficient condition, this gives every unobserved configuration it covers the opportunity to become a counterexample. Any condition that survives the test will still be sufficient if some or even all of those zeros subsequently turn out to be ones.
+
+The choice of a worst case depends on the claim being tested. For instance, could `~B` alone be sufficient for `~Y`? Of the two rows where `B` is absent, the first has `~Y = 1` and the third is unobserved. The least favourable possibility is now `~Y = 0`, which means `Y = 1`. The same missing outcome can therefore be tested both ways without assigning it two contradictory values.
+
+The following table shows what happens if the two minimizations are repeated for each possible value of the outcome in the third row. The configuration `10` indicates the presence of `A` and the absence of `B`. The plus sign stands for the logical “or”.
+
+| `Y` at `10` | `~Y` at `10` | Solution for `Y` | Solution for `~Y` |
+|:--:|:--:|:--:|:--:|
+| ? | ? | `AB` | `~A` |
+| 0 | 1 | `AB` | `~A + ~B` |
+| 1 | 0 | `A` | `~A` |
+
+Each value preserves one of the original solutions. Neither preserves both.
+
+What happens, however, to the sufficiency of `AB` for `Y`?
+
+If the remainder turns out to be positive, `AB` fails to cover one of the positive output configurations. It is still sufficient for `Y`. To invalidate its sufficiency, the outcome would have to be absent in the last row, the only one where both `A` and `B` are present.
+
+## What if the remainders cannot all be zero?
+
+Can the conservative solution still be obtained if it is known **before minimization** that at least one remainder is positive?
+
+Suppose that only `00` and `11` have been observed. An independent source establishes that exactly one of the two remaining configurations has a positive outcome, without identifying which one. There are only two ways of completing the truth table.
+
+| `A` | `B` | Observed `Y` | Possible `Y = A` | Possible `Y = B` | `AB` |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | **?** | 0 | 1 | **0** |
+| 1 | 0 | **?** | 1 | 0 | **0** |
+| 1 | 1 | 1 | 1 | 1 | 1 |
+
+Which rows can safely be covered by a sufficient condition for `Y`?
+
+Row `01` cannot be included because it is negative if `Y = A`. Row `10` cannot be included because it is negative if `Y = B`. Only `11` is positive in both cases. The conservative solution is again `AB`.
+
+The two zeros in the `AB` column are particularly informative. **Each remainder could be negative, although the two remainders cannot possibly be negative together.** A different possible outcome function accounts for each exclusion.
+
+Indeed, the conservative solution is guaranteed to be sufficient and is known in advance to be incomplete. Whichever of the two possible outcome functions is correct, `AB` misses exactly one positive configuration.
+
+**Conservative minimization does not entail, either explicitly or implicitly, that the outcome is absent at every remainder.** The expression `AB` has a definite value of zero at both remainders. To infer `Y = 0` from `AB = 0` requires the reverse implication, `Y -> AB`. That additional claim would make `AB` a complete account of `Y`. In this example the available information already rules it out.
+
+## Is B a non-redundant part of AB?
+
+Returning to the original table with a single remainder, a further question concerns the two conditions retained in `AB`. A condition is **non-redundant** if its elimination destroys the sufficiency of the combination. To establish the non-redundancy of `B` in `AB`, it would therefore be sufficient to find a case where `A` is present and `Y` is absent.
+
+It would be rather convenient to use the hypothetical zero from the worst-case test as evidence that such a case exists.
+
+That would be rather like counting the last vote against the proposal without opening the envelope.
+
+The following table shows the effect of eliminating each condition in turn from `AB`.
+
+| Condition eliminated | Remaining condition | Additional row | Observed `Y` |
+|:--:|:--:|:--:|:--:|
+| `A` | `B` | `01` | 0 |
+| `B` | `A` | `10` | ? |
+
+Eliminating `A` would leave `B`, which is present in the second row although the outcome is absent. The second row is an observed counterexample to the sufficiency of `B` alone.
+
+Eliminating `B` would leave `A`. The only additional configuration covered by `A` is the remainder. Depending on the outcome in that configuration, there are two possible complete truth tables.
+
+| `Y` at `10` | Complete outcome function | Is `AB` sufficient? | Is `A` alone sufficient? | Status of `B` in `AB` |
+|:---:|:---:|:---:|:---:|:---|
+| 0 | `Y = AB` | Yes | No | Non-redundant |
+| 1 | `Y = A` | Yes | Yes | Redundant |
+
+Can `B` be eliminated while preserving the **guarantee of sufficiency**? No. The combination `AB` is sufficient in both tables, whereas `A` alone is sufficient in only one.
+
+Does retaining `B` establish its **non-redundancy in `AB`** for the actual outcome function? No. The three observations are compatible with both tables. Only in the first does eliminating `B` destroy sufficiency.
+
+The distinction is particularly clear if the missing outcome turns out to be 1. Eliminating `B` would have meant losing the guarantee of sufficiency while the outcome was unknown, although `A` alone was sufficient all along.
+
+It is perhaps worth recalling how easily `B` was eliminated in the analysis of `~Y`. In the absence of `A`, both the presence and the absence of `B` have been observed, with exactly the same outcome. In the presence of `A`, only the presence of `B` has been observed.
+
+The conservative solution conceals an important asymmetry. When `A` is absent, the observations establish the redundancy of `B`. When `A` is present, the observations fail to establish its redundancy. **Failing to establish redundancy leaves the question of non-redundancy open.**
+
+This distinction becomes particularly important if both conditions in `AB` are interpreted as causal difference-makers. If the missing outcome turns out to be 1, the complete truth table reduces to `Y = A`. Changing `B` makes no difference to `Y` at either value of `A`. The sufficiency of `AB` survives this possibility. The causal interpretation of `B` as an INUS condition would require an argument for ruling it out.
+
+## Overcoming the situation
+
+The use of a question mark to indicate ambiguity in QCA has a precedent. In [*Relevant, Irrelevant, or Ambiguous?*](https://doi.org/10.1177/00491241211036153), Tim Haesebrouck proposes an integrated interpretation of the conservative, parsimonious and intermediate solutions. A condition is ambiguous in a particular path if the available evidence leaves open whether it is causally relevant or contextually irrelevant. In Table 4, Haesebrouck places question marks inside circles in a configuration chart. The outline of each circle indicates whether a causal role for that condition is considered plausible or implausible.
+
+A possible solution to the whole story in this post is to extend Haesebrouck's initiative and place the question mark directly after a condition in the Boolean expression. Its position follows from a question about the conservative solution alone. **Would eliminating that condition introduce an observed counterexample to sufficiency?**
+
+```text
+A*B?  <->  Y
+```
+
+Why does the question mark follow `B`? Eliminating `A` would bring in row `01`, an observed negative configuration. Eliminating `B` would bring in row `10`, a logical remainder. In both instances the guarantee of sufficiency would be lost. Only the elimination of `A` would introduce an observed counterexample.
+
+The suffix therefore indicates that the **non-redundancy of `B` in `AB` remains unresolved**. Both conditions still enter the evaluation of `AB`. The position of the suffix can be determined directly from the truth table, without calculating either the parsimonious or the intermediate solution. It conveys no judgement about the plausibility of a causal role for `B`.
+
+The positive output configurations alone are sufficient to obtain the conservative solution. The position of the question mark depends on which negative output configurations have actually been observed.
